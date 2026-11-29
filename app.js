@@ -13,7 +13,7 @@ mongoose.connect(process.env.MONGODB_URI)
     .then(() => console.log('Conexión exitosa a MongoDB (Base de datos: tienda)'))
     .catch((error) => console.error('Error al conectar con MongoDB:', error.message));
 
-// 1. GET /productos -> Listar todos los productos
+
 app.get('/productos', async (req, res) => {
     try {
         const productos = await Producto.find().sort({ creadoEn: -1 });
@@ -23,7 +23,7 @@ app.get('/productos', async (req, res) => {
     }
 });
 
-// 2. GET /productos/:id -> Obtener un producto por su _id
+
 app.get('/productos/:id', async (req, res) => {
     try {
         const producto = await Producto.findById(req.params.id);
@@ -36,7 +36,6 @@ app.get('/productos/:id', async (req, res) => {
     }
 });
 
-// 3. POST /productos -> Crear un nuevo producto
 app.post('/productos', async (req, res) => {
     try {
         const { nombre, descripcion, precio } = req.body;
@@ -54,7 +53,6 @@ app.post('/productos', async (req, res) => {
     }
 });
 
-// 4. PUT /productos/:id -> Actualizar un producto existente
 app.put('/productos/:id', async (req, res) => {
     try {
         const { nombre, descripcion, precio } = req.body;
@@ -84,7 +82,6 @@ app.put('/productos/:id', async (req, res) => {
     }
 });
 
-// 5. DELETE /productos/:id -> Eliminar un producto
 app.delete('/productos/:id', async (req, res) => {
     try {
         const productoEliminado = await Producto.findByIdAndDelete(req.params.id);
